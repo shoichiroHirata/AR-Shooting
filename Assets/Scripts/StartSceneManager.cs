@@ -21,8 +21,7 @@ public class StartSceneManager : MonoBehaviour
             return;
         }
 
-        int remainingTargets =
-            FindObjectsByType<Target>(FindObjectsSortMode.None).Length;
+        int remainingTargets =  FindObjectsByType<Target>(FindObjectsSortMode.None).Length;
 
         if (remainingTargets > 0)
         {
