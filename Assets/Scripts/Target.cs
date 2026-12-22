@@ -25,7 +25,10 @@ public class Target : MonoBehaviour
             return;
         }
 
-        GameManager.Instance.PlayHitSE();
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.PlayHitSE();
+        }
 
         currentHp--;
 
@@ -40,8 +43,11 @@ public class Target : MonoBehaviour
 
     protected virtual IEnumerator DieCoroutine()
     {
-        GameManager.Instance.PlayDestroySE();
-        GameManager.Instance.AddScore(scoreValue);
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.PlayDestroySE();
+            GameManager.Instance.AddScore(scoreValue);
+        }
 
         Renderer renderer = GetComponent<Renderer>();
 
