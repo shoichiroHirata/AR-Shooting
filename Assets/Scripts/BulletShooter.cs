@@ -14,12 +14,20 @@ public class BulletShooter : MonoBehaviour
         if (OVRInput.GetDown(OVRInput.Button.PrimaryIndexTrigger))
         {
             Shoot(leftFirePoint);
-            GameManager.Instance.PlayShootSE();
+            PlayShootSE();
         }
 
         if (OVRInput.GetDown(OVRInput.Button.SecondaryIndexTrigger))
         {
             Shoot(rightFirePoint);
+            PlayShootSE();
+        }
+    }
+
+    void PlayShootSE()
+    {
+        if (GameManager.Instance != null)
+        {
             GameManager.Instance.PlayShootSE();
         }
     }
