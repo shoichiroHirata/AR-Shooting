@@ -29,6 +29,10 @@ public class Target : MonoBehaviour
         {
             GameManager.Instance.PlayHitSE();
         }
+        else if (StartSceneManager.Instance != null)
+        {
+            StartSceneManager.Instance.PlayHitSE();
+        }
 
         currentHp--;
 
@@ -47,6 +51,10 @@ public class Target : MonoBehaviour
         {
             GameManager.Instance.PlayDestroySE();
             GameManager.Instance.AddScore(scoreValue);
+        }
+        else if (StartSceneManager.Instance != null)
+        {
+            StartSceneManager.Instance.PlayDestroySE();
         }
 
         Renderer renderer = GetComponent<Renderer>();

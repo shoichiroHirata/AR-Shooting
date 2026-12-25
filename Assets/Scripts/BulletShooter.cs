@@ -30,6 +30,10 @@ public class BulletShooter : MonoBehaviour
         {
             GameManager.Instance.PlayShootSE();
         }
+        else if (StartSceneManager.Instance != null)
+        {
+            StartSceneManager.Instance.PlayShootSE();
+        }
     }
 
     void Shoot(Transform firePoint)

@@ -3,8 +3,19 @@ using UnityEngine.SceneManagement;
 
 public class StartSceneManager : MonoBehaviour
 {
+    public static StartSceneManager Instance { get; private set; }
+
     [SerializeField]
     private AudioClip startSE;
+
+    [SerializeField]
+    private AudioClip shootSE;
+
+    [SerializeField]
+    private AudioClip hitSE;
+
+    [SerializeField]
+    private AudioClip destroySE;
 
     [SerializeField]
     private AudioSource audioSource;
@@ -13,6 +24,42 @@ public class StartSceneManager : MonoBehaviour
     private float startDelay = 1.0f;
 
     private bool isStarting = false;
+
+    private void Awake()
+    {
+        Instance = this;
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this)
+        {
+            Instance = null;
+        }
+    }
+
+    public void PlayShootSE()
+    {
+        PlaySE(shootSE);
+    }
+
+    public void PlayHitSE()
+    {
+        PlaySE(hitSE);
+    }
+
+    public void PlayDestroySE()
+    {
+        PlaySE(destroySE);
+    }
+
+    private void PlaySE(AudioClip clip)
+    {
+        if (clip != null && audioSource != null)
+        {
+            audioSource.PlayOneShot(clip);
+        }
+    }
 
     private void Update()
     {
